@@ -4,6 +4,8 @@
 
 <h1>Get Stuff Done<span class="red">!</span></h1>
 
+<Todo/>
+
 <p>
     Do you often find yourself with a lot of things to do but not enough space in your head to remember them? <br>
     <br>
@@ -21,5 +23,3 @@
 </p>
 
 <h2>Get Stuff Done<span class="red">!</span></h2>
-
-<Todo/>

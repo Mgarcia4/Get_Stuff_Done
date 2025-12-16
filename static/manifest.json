@@ -1,0 +1,13 @@
+{
+    "name": "Get Stuff Done!",
+    "short_name": "GSD!",
+    "start_url": "/",
+    "display": "standalone",
+    "icons": [
+        {
+        "src": "icons/GSDicon.png",
+        "type": "image/png",
+        "sizes": "512x512"
+        }
+    ]
+}

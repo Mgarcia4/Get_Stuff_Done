@@ -57,7 +57,7 @@
 
     <form onsubmit={addItem}>
         <input type="text" bind:value={todoItem}>
-        <button type="submit">Add</button>
+        <button type="submit">Add+</button>
     </form>
 
     <div class="todo-list">
@@ -67,7 +67,7 @@
                     <input type="checkbox" class="done" bind:checked={item.done} disabled={item.fail} onchange={updateList}>
                     <input type="checkbox" class="fail" bind:checked={item.fail} disabled={item.done} onchange={updateList}>
                     <span class:done={item.done}><span class:fail={item.fail}>{item.text}</span></span>
-                    <button type="button" onclick={() => removeItem(index)}>&times;</button>
+                    <button type="button" onclick={() => removeItem(index)}>&empty;</button>
                 </li>
             {/each}
         </ul>
@@ -75,21 +75,21 @@
 
     <div class="clear">
         {#if todoList.length > 0}
-        <button class="clearDone" onclick={clearDone}>Clear Done</button>
+        <button class="clearDone" onclick={clearDone}>Clear Done &check;</button>
         {:else}
-        <button class="clearDone" disabled>Clear Done</button>
+        <button class="clearDone" disabled>Clear Done &check;</button>
         {/if}
 
         {#if todoList.length > 0}
-        <button class="clearFail" onclick={clearFail}>Clear Failed</button>
+        <button class="clearFail" onclick={clearFail}>Clear Failed &cross;</button>
         {:else}
-        <button class="clearFail" disabled>Clear Failed</button>
+        <button class="clearFail" disabled>Clear Failed &cross;</button>
         {/if}
 
         {#if todoList.length > 0}
-        <button class="clearALL" onclick={clearALL}>Clear All</button>
+        <button class="clearALL" onclick={clearALL}>Clear All !</button>
         {:else}
-        <button class="clearALL" disabled>Clear All</button>
+        <button class="clearALL" disabled>Clear All !</button>
         {/if}
     </div>
 
@@ -160,6 +160,17 @@
         }
     }
 
+    input[type="text"] {
+        font-family: "Science Gothic", sans-serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-variation-settings:
+        "slnt" 0,
+        "wdth" 100,
+        "CTRS" 0;
+        font-size: .8em;
+    }
+
     button[type="button"] {
         &:hover {
             background-color: darkred;
@@ -175,15 +186,35 @@
         }
     }
 
+    button[type="submit"] {
+        font-family: "Science Gothic", sans-serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-variation-settings:
+        "slnt" 0,
+        "wdth" 100,
+        "CTRS" 0;
+        font-size: .8em;
+    }
+
     form, .todo-list, .clear {
-        justify-self: center;
+        margin-left: 10vw;
+        font-size: 1.6em;
     }
 
     .clearDone, .clearFail, .clearALL {
+        font-family: "Science Gothic", sans-serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-variation-settings:
+        "slnt" 0,
+        "wdth" 100,
+        "CTRS" 0;
+        font-size: .8em;
+
         &:hover {
             transform: translateY(-2px);
             transition: 200ms;
-            color: white;
         }
 
         &:active {
@@ -198,9 +229,7 @@
     }
 
     .clearDone {
-        &:hover {
-            background-color: green;
-        }
+        background-color: lightgreen;
 
         &:active {
             background-color: darkgreen;
@@ -208,9 +237,7 @@
     }
 
     .clearFail {
-        &:hover {
             background-color: red;
-        }
 
         &:active {
             background-color: darkred;
@@ -218,9 +245,8 @@
     }
 
     .clearALL {
-        &:hover {
-            background-color: black;
-        }
+        background-color: gray;
+        color: white;
 
         &:active {
             background-color: black;
